@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GPT Researcher — Studio</title>
+    <meta name="description" content="A modern control panel for the GPT Researcher autonomous agent">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/static/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/app-assets/style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">◎</span>
+            <span class="brand-name">GPT Researcher <em>Studio</em></span>
+        </div>
+        <nav class="topnav">
+            <a href="/">Classic UI</a>
+            <a href="https://github.com/assafelovic/gpt-researcher" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Turn any question into a<br><span class="accent">sourced research report</span></h1>
+        <p>Studio is a lightweight, standalone front-end for this repository's autonomous research agent —
+            pick an agent persona, describe your task, and watch it plan, browse and write in real time.</p>
+    </section>
+
+    <main class="panel" id="panel">
+        <form id="research-form" class="card">
+            <div class="field">
+                <label for="task">Research task</label>
+                <textarea id="task" name="task" rows="3" placeholder="e.g. What are the leading approaches to small modular reactors in 2026?" required></textarea>
+            </div>
+
+            <div class="field">
+                <label>Agent persona</label>
+                <div class="agent-grid" id="agent-grid">
+                    <label class="agent-option">
+                        <input type="radio" name="agent" value="Default Agent" checked>
+                        <span class="agent-card">
+                            <img src="/static/defaultAgentAvatar.JPG" alt="">
+                            <span>Default</span>
+                        </span>
+                    </label>
+                    <label class="agent-option">
+                        <input type="radio" name="agent" value="Business Analyst Agent">
+                        <span class="agent-card">
+                            <img src="/static/businessAnalystAgentAvatar.png" alt="">
+                            <span>Business Analyst</span>
+                        </span>
+                    </label>
+                    <label class="agent-option">
+                        <input type="radio" name="agent" value="Finance Agent">
+                        <span class="agent-card">
+                            <img src="/static/financeAgentAvatar.png" alt="">
+                            <span>Finance</span>
+                        </span>
+                    </label>
+                    <label class="agent-option">
+                        <input type="radio" name="agent" value="Travel Agent">
+                        <span class="agent-card">
+                            <img src="/static/travelAgentAvatar.png" alt="">
+                            <span>Travel</span>
+                        </span>
+                    </label>
+                    <label class="agent-option">
+                        <input type="radio" name="agent" value="Academic Research Agent">
+                        <span class="agent-card">
+                            <img src="/static/academicResearchAgentAvatar.png" alt="">
+                            <span>Academic</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="report_type">Report type</label>
+                <select id="report_type" name="report_type">
+                    <option value="research_report">Research Report</option>
+                    <option value="resource_report">Resource Report</option>
+                    <option value="outline_report">Outline Report</option>
+                </select>
+            </div>
+
+            <button type="submit" class="run-btn" id="run-btn">
+                <span id="run-btn-label">Start research</span>
+            </button>
+        </form>
+
+        <section class="results" id="results" hidden>
+            <div class="card log-card">
+                <h2>Agent activity</h2>
+                <div id="log" class="log"></div>
+            </div>
+
+            <div class="card report-card">
+                <h2>Report</h2>
+                <div id="report" class="report"></div>
+                <div class="report-actions">
+                    <button type="button" id="copy-btn" class="ghost-btn">Copy to clipboard</button>
+                    <a id="download-link" class="ghost-btn" href="#" target="_blank" rel="noopener" hidden>Download PDF</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Built on <a href="https://github.com/assafelovic/gpt-researcher" target="_blank" rel="noopener">GPT Researcher</a> — an autonomous research agent.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
+    <script src="/app-assets/app.js"></script>
+</body>
+
+</html>
