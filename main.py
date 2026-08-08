@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import json
 import os
@@ -18,6 +19,7 @@ class ResearchRequest(BaseModel):
 app = FastAPI()
 app.mount("/site", StaticFiles(directory="client"), name="site")
 app.mount("/static", StaticFiles(directory="client/static"), name="static")
+app.mount("/app-assets", StaticFiles(directory="website"), name="app-assets")
 # Dynamic directory for outputs once first research is run
 @app.on_event("startup")
 def startup_event():
@@ -33,6 +35,11 @@ manager = WebSocketManager()
 @app.get("/")
 async def read_root(request: Request):
     return templates.TemplateResponse('index.html', {"request": request, "report": None})
+
+
+@app.get("/app")
+async def read_studio():
+    return FileResponse("website/index.html")
 
 
 @app.websocket("/ws")
